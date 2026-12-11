@@ -24,6 +24,30 @@
           "value": "问题 30 寻求使两个等式分离的无穷连通无孪生图族。在两个已知底图上附加路径，既能保留所需的度量与谱数值，也能区分原本可能孪生的顶点。\n\n将选定的底图地标提升到新叶子上，得到分辨集。将任意分辨集投影到底图，可得到相同的下界。对底图矩阵作对角化后，谱问题化为若干三对角矩阵块，各块的特征值均为单根且不同块无公共根，因此底图的重数得以保留。相互独立的附加路径排除了孪生顶点，同一图族的各图可由顶点数区分。"
         }
       },
+      "review": {
+        "boundary_cases": "$t=1$ is included. The statement requires positive attached length. Nonisomorphism is within each family, whose graphs may have different base orders. Base eigenvalues of any positive multiplicity contribute a block, including zero when it occurs in the base Laplacian.",
+        "correspondence": {
+          "conclusion": "For $K_{1,3,3}$ the triple $(\\dim H_t,\\operatorname{mm}_L(H_t),\\operatorname{mm}_Q(H_t))$ is $(4,4,5)$. For $K_2\\vee(2K_2)$ it is $(3,2,3)$. Each family is connected, twin-free, infinite and pairwise nonisomorphic. The first family satisfies only the Laplacian equality and the second only the signless equality. Each block for a base eigenvalue has simple spectrum. Blocks for distinct base eigenvalues have disjoint spectra. Each eigenvalue of a block occurs in $X(H_t)$ with the multiplicity of its base eigenvalue, and all eigenvalues of $X(H_t)$ occur in the blocks.",
+          "correspondence": "The bases realize parts of sizes 1,3,3 and the join of the first two vertices with the two remaining disjoint edges. Using depths in Fin(t+1) gives exactly t edges in each attached path and retains base adjacency precisely at depth zero. The triples, connectivity, twin-freeness, and within-family nonisomorphism give note.tex lines 1000–1008 for every t≥1, with t=1,2 having distinct orders in each family. The block predicate expresses the simple, mutually disjoint spectra and assigns each spectral value the base multiplicity, with an exhaustion clause matching lines 1028–1039. The fields and main-result role preserve the two distinct separation directions and the attribution of the rooted-product ingredients.",
+          "definitions": "For adjacency matrix $A$ and diagonal degree matrix $D$, $M_e=D-eA$, with $L=M_1$ and $Q=M_{-1}$. Multiplicity is algebraic eigenvalue multiplicity and $\\operatorname{mm}_X$ is the maximum of it over the spectrum of $X$. The metric dimension $\\dim G$ is the minimum cardinality of a set of vertices whose graph-distance profiles distinguish all vertices. A graph is twin-free if no two distinct vertices $u,v$ satisfy $N(u)\\setminus\\{v\\}=N(v)\\setminus\\{u\\}$. $K_{1,3,3}$ is complete tripartite with part sizes $1,3,3$. $K_2\\vee(2K_2)$ is the join of a single edge and two disjoint edges, adding all edges across the join. To form $H_t$, attach one independent path of $t$ edges to each base vertex, identifying exactly the depth-zero endpoint with that vertex. $P_{t+1}$ is the standalone path on depths $0,\\ldots,t$. The matrix $E_{00}$ has a single nonzero entry, a one at depth $(0,0)$. The block for a base eigenvalue $\\mu$ and choice $X$ is $X(P_{t+1})+\\mu E_{00}$.",
+          "hypotheses": "$t\\ge1$ and the base graph is one of the two fixed graphs in the source, with one attached path per base vertex.",
+          "reviewer": "site-review-pcQM9ACxY0k7wk6rdp0dNvdcmOmlSVzn-8auFQs8jFA",
+          "scope": "Original curated target direct-2d5ee420942d69b50126628a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. A graph is twin-free if, for each pair of distinct vertices, some third vertex is adjacent to exactly one of the pair.\n\nThe base graph $H$ is either the complete tripartite graph $K_{1,3,3}$ with part sizes $1,3,3$, or $K_2\\vee(2K_2)$, the graph obtained by joining both ends of a single edge to all four vertices of two disjoint edges. For every integer $t\\ge1$, form $H_t$ by attaching a separate path of $t$ edges at each vertex of $H$, identifying only its depth-zero endpoint with that vertex.\n\nIn both cases $H_t$ is connected and twin-free. For $H=K_{1,3,3}$, $(\\dim H_t,\\operatorname{mm}_L(H_t),\\operatorname{mm}_Q(H_t))=(4,4,5)$. For $H=K_2\\vee(2K_2)$, the same triple is $(3,2,3)$. The first family satisfies only the Laplacian equality and the second only the signless Laplacian equality. For each fixed base, distinct positive integers $t$ give nonisomorphic graphs.\n\nFor either base and either choice $X=L,Q$, let $P_{t+1}$ be the path with vertices at depths $0,1,\\ldots,t$, and let $E_{00}$ have a one at entry $(0,0)$ and zeros elsewhere. For each eigenvalue $\\mu$ of $X(H)$, the block $X(P_{t+1})+\\mu E_{00}$ has simple spectrum. Blocks for distinct $\\mu$ have disjoint spectra. Each eigenvalue of the block for $\\mu$ occurs in $X(H_t)$ with the multiplicity of $\\mu$ in $X(H)$, and every eigenvalue of $X(H_t)$ occurs in one of these blocks."
+        },
+        "dependencies": "The leaf-landmark metric criterion and projection to the base, minimum metric bases in the two base graphs, the rooted-product block formula and coprimality of consecutive tridiagonal minors, and the two base spectra.",
+        "domains": "$t$ and the second family index are naturals. The bases have seven and six vertices. A vertex after attachment has one base coordinate and depth in $0,\\dots,t$. Eigenvalues of both real Laplacian matrices are real. The base and lifted spectral values $\\mu,\\nu,\\lambda$ are real. The block matrix is real and indexed by the $t+1$ depths.",
+        "evidence": {
+          "audit_sha256": "407ce7840677d35c71d3d9b92ad5729856ed7a76cbf03b7c1ab94cccbb3a8380",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e19416a5498ef76f82464ec68462894b3e1cc6cd374b8820fca43b2df0e7bd6b"
+        },
+        "nonvacuity": "The examples at $t=1,2$ for both fixed bases are included in the exact checks in checks.json. The first adds one leaf at each base vertex. The distinct orders are $14,21$ for the first base and $12,18$ for the second. The table in Section 10 lists $0,4,7$ as the distinct Laplacian eigenvalues for the first base and gives multiplicity four at $4$. At $t=1$ this base eigenvalue has a $2$-by-$2$ block.",
+        "preparer": "site-publication-0c818c7d771081f3d95de30d69084a39989e07e9",
+        "reviewer": "site-review-pcQM9ACxY0k7wk6rdp0dNvdcmOmlSVzn-8auFQs8jFA",
+        "source_sha256": "127d4d1b256f5f55f0d2575f2fd7ed8b5aee04203deed7b5b8c49ccdedae09dc",
+        "target_digest": "1557e968dde34dae8936c9ecef8904a9fe18c56645a1069607c360139d2bd90e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "0c818c7d771081f3d95de30d69084a39989e07e9",
         "sha256": "127d4d1b256f5f55f0d2575f2fd7ed8b5aee04203deed7b5b8c49ccdedae09dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1557e968dde34dae8936c9ecef8904a9fe18c56645a1069607c360139d2bd90e"
     }
   }
