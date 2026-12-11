@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012631-4C72-PendantPathsGiveTwinFreeSeparationInBothDirections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, write $L=D-A$ for its Laplacian and $Q=D+A$ for its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices. A graph is twin-free if, for each pair of distinct vertices, some third vertex is adjacent to exactly one of the pair.\n\nThe base graph $H$ is either the complete tripartite graph $K_{1,3,3}$ with part sizes $1,3,3$, or $K_2\\vee(2K_2)$, the graph obtained by joining both ends of a single edge to all four vertices of two disjoint edges. For every integer $t\\ge1$, form $H_t$ by attaching a separate path of $t$ edges at each vertex of $H$, identifying only its depth-zero endpoint with that vertex.\n\nIn both cases $H_t$ is connected and twin-free. For $H=K_{1,3,3}$, $(\\dim H_t,\\operatorname{mm}_L(H_t),\\operatorname{mm}_Q(H_t))=(4,4,5)$. For $H=K_2\\vee(2K_2)$, the same triple is $(3,2,3)$. The first family satisfies only the Laplacian equality and the second only the signless Laplacian equality. For each fixed base, distinct positive integers $t$ give nonisomorphic graphs.\n\nFor either base and either choice $X=L,Q$, let $P_{t+1}$ be the path with vertices at depths $0,1,\\ldots,t$, and let $E_{00}$ have a one at entry $(0,0)$ and zeros elsewhere. For each eigenvalue $\\mu$ of $X(H)$, the block $X(P_{t+1})+\\mu E_{00}$ has simple spectrum. Blocks for distinct $\\mu$ have disjoint spectra. Each eigenvalue of the block for $\\mu$ occurs in $X(H_t)$ with the multiplicity of $\\mu$ in $X(H)$, and every eigenvalue of $X(H_t)$ occurs in one of these blocks.",
+          "title": "Pendant paths give twin-free separation in both directions",
+          "value": "Problem 30 asks for infinite connected twin-free families separating the two equalities. Attaching paths to two known base graphs preserves the relevant metric and spectral numbers while distinguishing vertices that might otherwise be twins.\n\nLifting chosen base landmarks to the new leaves gives resolving sets, and projecting a resolving set to the base gives the matching lower bound. Diagonalizing the base matrices reduces the spectra to tridiagonal blocks with simple spectra and pairwise disjoint roots, so the base multiplicities are preserved. The distinct attached paths rule out twins, and the orders distinguish the graphs within either family."
+        },
+        "zh": {
+          "statement": "对邻接矩阵为 $A$、以各顶点的度为对角元的矩阵为 $D$ 的图 $G$，记其拉普拉斯矩阵为 $L=D-A$，无符号拉普拉斯矩阵为 $Q=D+A$。重数指代数重数，即实数作为矩阵 $X$ 的特征多项式 $\\det(zI-X)$ 的根的重数。谱以外的实数重数记为零。记 $\\operatorname{mm}_X(G)$ 为图 $G$ 的矩阵 $X$ 的最大特征值代数重数。度量维数 $\\dim G$ 是能够区分任意两个顶点的最小顶点集的大小，其中区分依据是到集合中各顶点的最短路径距离。若任意两个不同顶点都有一个第三顶点恰与其中一个相邻，则称该图无孪生顶点。\n\n底图 $H$ 有两种选择。第一种是部集大小为 $1,3,3$ 的完全三部图 $K_{1,3,3}$。第二种是 $K_2\\vee(2K_2)$，即取一条边和另外两条互不相交的边，并将第一条边的两个端点各与另外四个顶点相连。对每个整数 $t\\ge1$，在 $H$ 的每个顶点处附加一条独立的、含 $t$ 条边的路径，仅将该路径深度为零的端点与此顶点合并，所得图记为 $H_t$。\n\n两种构造的 $H_t$ 都连通且无孪生顶点。若 $H=K_{1,3,3}$，则 $(\\dim H_t,\\operatorname{mm}_L(H_t),\\operatorname{mm}_Q(H_t))=(4,4,5)$。若 $H=K_2\\vee(2K_2)$，同一三元组为 $(3,2,3)$。第一个图族只满足拉普拉斯等式，第二个只满足无符号拉普拉斯等式。对每个固定的底图，不同的正整数 $t$ 得到的图彼此不同构。\n\n对任一底图和任一 $X=L,Q$，令 $P_{t+1}$ 为顶点深度依次为 $0,1,\\ldots,t$ 的路径，$E_{00}$ 为仅在 $(0,0)$ 位置取值一、其余位置取值零的矩阵。对 $X(H)$ 的每个特征值 $\\mu$，矩阵块 $X(P_{t+1})+\\mu E_{00}$ 的特征值均为单根。不同 $\\mu$ 对应的矩阵块的谱互不相交。$\\mu$ 所对应矩阵块的每个特征值在 $X(H_t)$ 中出现的重数，等于 $\\mu$ 在 $X(H)$ 中的重数，而且 $X(H_t)$ 的每个特征值均来自其中某个矩阵块。",
+          "title": "悬挂路径给出两种方向的无孪生图族",
+          "value": "问题 30 寻求使两个等式分离的无穷连通无孪生图族。在两个已知底图上附加路径，既能保留所需的度量与谱数值，也能区分原本可能孪生的顶点。\n\n将选定的底图地标提升到新叶子上，得到分辨集。将任意分辨集投影到底图，可得到相同的下界。对底图矩阵作对角化后，谱问题化为若干三对角矩阵块，各块的特征值均为单根且不同块无公共根，因此底图的重数得以保留。相互独立的附加路径排除了孪生顶点，同一图族的各图可由顶点数区分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 1000–1008, 992–998, 1028–1048",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang prove the two family constructions. The base examples and Problem 30 come from Alfuraidan, Khan and Sauras-Altuzarra. The paper cites Jannesari for the one-leaf metric criterion, Feng and Wang for its longer-path version on diameter-two bases, and Cardoso, Martins, Robbiano and Rojo for the spectral block formula.",
+        "revision": "0c818c7d771081f3d95de30d69084a39989e07e9",
+        "sha256": "127d4d1b256f5f55f0d2575f2fd7ed8b5aee04203deed7b5b8c49ccdedae09dc"
+      },
+      "state": "preparing",
+      "target_digest": "1557e968dde34dae8936c9ecef8904a9fe18c56645a1069607c360139d2bd90e"
+    }
+  }
 }
